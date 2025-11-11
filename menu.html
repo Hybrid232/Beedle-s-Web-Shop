@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Beedle's Menu</title>
+</head>
+
+<button id="playBtn">Play Music</button>
+<audio id="bgMusic" loop>
+  <source src="E-Commerce/music/ShopMusic.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+  const music = document.getElementById('bgMusic');
+  const btn = document.getElementById('playBtn');
+
+  btn.addEventListener('click', () => {
+    music.play();
+    btn.style.display = 'none'; // hide button after playing
+  });
+</script>
+
+<body>
+    <img src="E-Commerce/imgs/menuImage.jpg" alt="Beedle Shop">  
+</body>
+</html>

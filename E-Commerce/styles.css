@@ -1,0 +1,51 @@
+body{
+    /* background-color: #7b5a11f7; */
+    /* background-image: url("imgs/BeedleBGImage.jpg");
+    background-repeat: no-repeat;
+    background-position: center;
+    background-attachment: fixed;
+    background-size: 80%; */
+
+    background-color: #746212;
+    
+}
+h1,h2,h3,p {
+    color: white;
+}
+
+.title-image {
+    width: 100%;
+    height: 700px;
+    background-image: url("imgs/BeedleBGImage.jpg");
+    background-size: cover;
+    background-position: center;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    color: white;
+    text-shadow: 1px 1px 3px rgba(0,0,0,0.5);
+}
+
+.products-container {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 20px;
+    margin: 20px;
+    
+}
+
+
+.product-card {
+    padding: 15px;
+    text-align: center;
+}
+
+.product-card:hover{
+    transform: scale(1.05);
+}
+
+.product-card:p{
+    font-size: 5px;
+}

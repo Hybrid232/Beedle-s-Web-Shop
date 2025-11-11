@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Welcome to Firebase Hosting</title>
+    <link rel="stylesheet" href="styles.css">
+
+    <!--Firebase CDN -->
+    <script src="https://www.gstatic.com/firebasejs/12.5.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/12.5.0/firebase-firestore-compat.js"></script>
+
+
+    <script>
+      const firebaseConfig = {
+        apiKey: "AIzaSyBIdc1aX_bGb5UjBVicHNlun1wOcZEEhuY",
+        authDomain: "test-beb80.firebaseapp.com",
+        projectId: "test-beb80",
+        storageBucket: "test-beb80.firebasestorage.app",
+        messagingSenderId: "470643900381",
+        appId: "1:470643900381:web:ed224bf9ec6741c9a88034",
+        measurementId: "G-30NR7GLEX4"
+      }
+      firebase.initializeApp(firebaseConfig);
+    </script>
+
+    <script src="app.js"></script>
+    <audio autoplay loop muted>
+      <source src="music/ShopMusic.mp3" type="audio/mpeg">
+    </audio>
+
+  </head>
+  <body>
+    <header class="title-image">
+      <h1>Beedle's Shop</h1>
+      
+    </header>
+      <div id="products" class="products-container"></div>
+  </body>
+</html>
