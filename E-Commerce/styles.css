@@ -1,16 +1,40 @@
 body{
-    /* background-color: #7b5a11f7; */
-    /* background-image: url("imgs/BeedleBGImage.jpg");
-    background-repeat: no-repeat;
-    background-position: center;
-    background-attachment: fixed;
-    background-size: 80%; */
-
     background-color: #746212;
-    
 }
-h1,h2,h3,p {
+
+.navbar{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: #4a3f0d;
     color: white;
+    padding: 10px 20px;
+}
+
+.logo h1 {
+    margin: 0
+}
+
+.nav-links a {
+    color: white;
+    text-decoration: none;
+    margin: 0 15px;
+    font-weight: 500;
+}
+
+.nav-links a:hover{
+    text-decoration: underline;
+}
+
+.header-icon img{
+    width: 40px;
+    height: 40px;
+    cursor: pointer;
+    transition: transform 0.2s ease;
+}
+
+.header-icon img:hover{
+    transform: scale(1.1);
 }
 
 .title-image {
@@ -36,16 +60,18 @@ h1,h2,h3,p {
     
 }
 
-
 .product-card {
     padding: 15px;
     text-align: center;
+    width: 20%;
+    height: 20%;
 }
 
 .product-card:hover{
     transform: scale(1.05);
 }
 
-.product-card:p{
-    font-size: 5px;
+.product-card p {
+    font-size: 20px;
+    color: red;
 }
