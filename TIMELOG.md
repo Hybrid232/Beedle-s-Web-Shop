@@ -35,7 +35,9 @@ The expected minimum amount of time each Sprint for each category is as follows:
 |11/10/2025| 9:00 PM  | TP     | geoJSON map shows, player movement kinda.  |  1:45       |
 |11/10/2025| 8:21 PM  | IM     | Got cloud connected, and started project.  |  2:10       |
 |11/11/2025| 7:54 AM  | IM     | Database showing items, and added music.   |  2:20       |
-|          |          |        |                                            |             |
+|11/11/2025| 1:34 PM  | IM     | Added CSS and working on item format.      |  1:26       |
+|11/11/2025| 7:00 PM  | IM     | Added CSS and working on item format.      |  1:26       |
+
 
 _Note: Add more rows as needed._
 

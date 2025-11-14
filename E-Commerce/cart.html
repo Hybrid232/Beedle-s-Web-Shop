@@ -3,9 +3,40 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="styles.css">
     <title>Bag</title>
+
+
+    <script src="https://www.gstatic.com/firebasejs/12.5.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/12.5.0/firebase-firestore-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/12.5.0/firebase-auth-compat.js"></script>
 </head>
 <body>
+    <header class="navbar">
+      <nav class="nav-links">
+        <a href="index.html">Shop</a>
+      </nav>
+      <a href="cart.html" class="header-icon">
+        <img src="imgs/walletImg.png" alt="Cart">
+      </a>
+      
+    </header>
+
+    <div class="cart-title">
+        <h1>Your Stash</h1>
+    </div>
     
+    <div class="cart-container">
+        <div id="cart-items" class="products-container"></div>
+        
+        <div class="cart-art">
+            <img src="imgs/BeedleImg.png" alt="Beedle">
+            <h2 id="cart-total">Total: 0</h2>
+            <button> Purchase </button>
+        </div>
+    </div>
+
 </body>
+
+<script src="app.js"></script>
 </html>
