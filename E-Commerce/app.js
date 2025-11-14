@@ -70,20 +70,50 @@ async function renderProducts() {
 
 window.addToCart = async function(productID) {
     if(!userID) return;
+
     const cartRef = db.collection("carts").doc(userID);
+    const productRef = db.collection("products").doc(productID)
 
-    const cartDoc = await cartRef.get();
-    let items = cartDoc.exists ? cartDoc.data().items : [];
+    try{
+        const cartDoc = await cartRef.get();
+        let items = cartDoc.exists ? cartDoc.data().items : [];
+        
+        //Get current product stock
+        const productDoc = await productRef.get();
+        if(!productDoc.exists) {
+            alert("Product not found!")
+            return
+        }
 
-    const existing = items.find(item => item.productID === productID)
-    if(existing) {
-        existing.quantity += 1;
-    } else {
-        items.push({ productID, quantity: 1})
+        // No more products in stock
+        const product = productDoc.data();
+        if(product.stock <= 0) {
+            alert("Sorry, this item is out of stock!")
+            return;
+        }
+
+        // Adds to cart
+        const existing = items.find(item => item.productID === productID)
+        if(existing) {
+            existing.quantity += 1;
+        } else {
+            items.push({ productID, quantity: 1})
+        }
+
+        await cartRef.set({ items });
+
+        await productRef.update({
+            stock: product.stock - 1
+        });
+
+        alert("Added to stash!");
+
+        renderProducts()
+        renderCart()
+    } catch (err) {
+        console.error("Error adding to cart:", err)
     }
 
-    await cartRef.set({items});
-    alert("Added to cart!")
 }
 
 
@@ -134,13 +164,50 @@ async function renderCart() {
 }
 
 window.removeFromCart = async function(productID) {
-  const cartRef = db.collection("carts").doc(userID);
-  const doc = await cartRef.get();
-  if (!doc.exists) return;
 
-  let items = doc.data().items;
-  items = items.filter(item => item.productID !== productID);
-  await cartRef.set({ items });
+    const cartRef = db.collection("carts").doc(userID);
+    const doc = await cartRef.get();
+    if (!doc.exists) return;
 
-  renderCart();
+    let items = doc.data().items;
+    items = items.filter(item => item.productID !== productID);
+    await cartRef.set({ items });
+
+    renderCart();
 };
+// window.removeFromCart = async function(productID) {
+//     if(!userID) return;
+  
+//     const cartRef = db.collection("carts").doc(userID);
+//     const productRef = db.collection("products").doc(productID);
+
+//     try{
+//         await db.runTransaction(async (transaction) => {
+//             const cartDoc = await transaction.get(cartRef);
+//             if (!cartDoc.exists) return;
+
+//             let items = doc.data().items;
+
+//             const itemIndex = items.findIndex(item => item.productID === productID)
+//             if (itemIndex === -1) return;
+
+//             items.splice(itemIndex, 1);
+
+//             transaction.set(cartRef, { items });
+
+//             const productDoc = await transaction.get(productRef);
+//             if (!productDoc.exists) return;
+
+//             const currentStock = productDoc.data().stock;
+//             transaction.update(productRef, { stock: currentStock + quantityToReturn})
+
+//         })
+
+//         renderCart();
+//         renderProducts();
+//     } catch (err) {
+//         console.error("Error removing from cart:", err);
+//     }
+
+   
+// };
