@@ -175,39 +175,3 @@ window.removeFromCart = async function(productID) {
 
     renderCart();
 };
-// window.removeFromCart = async function(productID) {
-//     if(!userID) return;
-  
-//     const cartRef = db.collection("carts").doc(userID);
-//     const productRef = db.collection("products").doc(productID);
-
-//     try{
-//         await db.runTransaction(async (transaction) => {
-//             const cartDoc = await transaction.get(cartRef);
-//             if (!cartDoc.exists) return;
-
-//             let items = doc.data().items;
-
-//             const itemIndex = items.findIndex(item => item.productID === productID)
-//             if (itemIndex === -1) return;
-
-//             items.splice(itemIndex, 1);
-
-//             transaction.set(cartRef, { items });
-
-//             const productDoc = await transaction.get(productRef);
-//             if (!productDoc.exists) return;
-
-//             const currentStock = productDoc.data().stock;
-//             transaction.update(productRef, { stock: currentStock + quantityToReturn})
-
-//         })
-
-//         renderCart();
-//         renderProducts();
-//     } catch (err) {
-//         console.error("Error removing from cart:", err);
-//     }
-
-   
-// };
