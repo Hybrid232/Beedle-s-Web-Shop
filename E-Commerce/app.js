@@ -38,18 +38,21 @@ auth.signInAnonymously()
 
 async function renderProducts() {
     const productsDiv = document.getElementById("products");
+    productsDiv.innerHTML = "";
 
     try{
         const snapshot = await db.collection("products").get();
         snapshot.forEach(doc => {
             const product = doc.data();
+            const imagePath = product.imagePath || `imgs/${doc.id}.png`;
+            const rupeeIconPath = product.rupeeIconPath || `imgs/green-rupee.png`;
             productsDiv.innerHTML += `
                 <div class="product-card">
-                    <img src="${product.image}" alt="${product.name}" width= "100">
+                    <img src="${imagePath}" alt="${product.name}" width= "100">
                     
                     <div class="product-info">
                         <h2>${product.name}</h2>
-                        <p>${product.price} <img src="${product['green-rupee']}" </p>
+                        <p>${product.price} <img src="${rupeeIconPath}" class="rupee-icon"> </p>
                     </div>
     
                     <div class="product-details">
@@ -81,14 +84,14 @@ window.addToCart = async function(productID) {
         //Get current product stock
         const productDoc = await productRef.get();
         if(!productDoc.exists) {
-            alert("Product not found!")
+            showToast("Product not found!", "error");
             return
         }
 
         // No more products in stock
         const product = productDoc.data();
         if(product.stock <= 0) {
-            alert("Sorry, this item is out of stock!")
+            showToast("Sorry, this item is out of stock!", "error");
             return;
         }
 
@@ -106,7 +109,7 @@ window.addToCart = async function(productID) {
             stock: product.stock - 1
         });
 
-        alert("Added to stash!");
+        showToast("Added to stash!", "success");
 
         renderProducts()
         renderCart()
@@ -143,14 +146,16 @@ async function renderCart() {
         if (!productDoc.exists) continue;
 
         const product = productDoc.data();
+        const imagePath = product.imagePath || `imgs/${cartItem.productID}.png`;
+        const rupeeIconPath = product.rupeeIconPath || `imgs/green-rupee.png`;
         total += product.price * cartItem.quantity;
     
         cartDiv.innerHTML += `
           <div class="product-card">
-            <img src="${product.image}" alt="${product.name}" width="100">
+            <img src="${imagePath}" alt="${product.name}" width="100">
             <div class="product-info">
               <h3>${product.name}</h3>
-              <p>${product.price} <img src="${product['green-rupee']}" class="rupee-icon"></p>
+              <p>${product.price} <img src="${rupeeIconPath}" class="rupee-icon"></p>
               <p>Qty: ${cartItem.quantity}</p>
             </div>
             <button onclick="removeFromCart('${cartItem.productID}')">Remove From Stash</button>
@@ -174,4 +179,58 @@ window.removeFromCart = async function(productID) {
     await cartRef.set({ items });
 
     renderCart();
+};
+
+function showToast(message, type = 'success') {
+    // Remove any existing toast
+    const existingToast = document.querySelector('.toast-notification');
+    if (existingToast) {
+        existingToast.remove();
+    }
+
+    // Create new toast
+    const toast = document.createElement('div');
+    toast.className = `toast-notification toast-${type}`;
+    toast.textContent = message;
+    document.body.appendChild(toast);
+
+    // Trigger animation
+    setTimeout(() => {
+        toast.classList.add('show');
+    }, 10);
+
+    // Remove toast after 3 seconds
+    setTimeout(() => {
+        toast.classList.remove('show');
+        setTimeout(() => {
+            toast.remove();
+        }, 300);
+    }, 3000);
+}
+
+window.purchaseCart = async function() {
+    if (!userID) return;
+
+    const cartRef = db.collection("carts").doc(userID);
+    
+    try {
+        const doc = await cartRef.get();
+        
+        if (!doc.exists || !doc.data().items || doc.data().items.length === 0) {
+            showToast("Your stash is empty!", "error");
+            return;
+        }
+
+        // Clear the cart
+        await cartRef.set({ items: [] });
+
+        // Show success message
+        showToast("OHH Your Items Will Arrive Shortly! 📦✨", "purchase");
+
+        // Re-render cart to show it's empty
+        renderCart();
+    } catch (err) {
+        console.error("Error purchasing cart:", err);
+        showToast("Purchase failed. Please try again.", "error");
+    }
 };

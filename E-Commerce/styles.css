@@ -1,48 +1,54 @@
 body{
-    background-color: #746212;
-    font-family: "Trebuchet MS", sans-serif;
-    color: white;
+    background-color: #2d4a1e;
+    font-family: "Garamond", "Cinzel", serif;
+    color: #f4e8c1;
     display: flex;
     flex-direction: column;
-    height: 100vh;
+    min-height: 100vh;
 
     background-image: url("imgs/parchmentImg.jpg");
-    background-size: cover;       /* Fill entire page */
-    background-repeat: no-repeat; /* Avoid tiling */
-    background-position: center;  /* Keep it centered */
-    background-attachment: fixed; /* Keeps it still when scrolling */
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-position: center;
+    background-attachment: fixed;
 }
 
 .navbar{
     display: flex;
     justify-content: space-between;
     align-items: center;
-    background-color: #4a3f0d;
-    color: white;
+    background: linear-gradient(135deg, #3d5a2b, #2d4a1e);
+    color: #f4e8c1;
     padding: 10px 20px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+    border-bottom: 3px solid #d4af37;
 }
 
 .logo h1 {
-    margin: 0
+    margin: 0;
+    color: #d4af37;
 }
 
 .nav-links{
     padding: 20px 20px;
-    background-color: rgb(76, 120, 30);
-    border-radius: 150px,200px;
-    border-style: solid;
-    border-color: black;
+    background: linear-gradient(135deg, #3d5a2b, #2d4a1e);
+    border-radius: 15px;
+    border: 2px solid #d4af37;
+    transition: all 0.3s ease;
 }
 
 .nav-links a {
-    color: white;
+    color: #f4e8c1;
     text-decoration: none;
     margin: 0 15px;
-    font-weight: 500;
+    font-weight: 600;
+    font-size: 18px;
 }
 
 .nav-links:hover{
-    background-color: rgb(7, 69, 7);
+    background: linear-gradient(135deg, #2d4a1e, #1a2e12);
+    box-shadow: 0 0 20px rgba(212, 175, 55, 0.6);
+    transform: translateY(-2px);
 }
 
 .header-icon img{
@@ -50,10 +56,12 @@ body{
     height: 40px;
     cursor: pointer;
     transition: transform 0.2s ease;
+    filter: drop-shadow(0 0 5px rgba(212, 175, 55, 0.5));
 }
 
 .header-icon img:hover{
-    transform: scale(1.1);
+    transform: scale(1.2);
+    filter: drop-shadow(0 0 15px rgba(212, 175, 55, 0.9));
 }
 
 .title-text {
@@ -66,17 +74,18 @@ body{
     flex-direction: column; 
     justify-content: center; 
     align-items: center; 
-    color: white; 
-    text-shadow: 1px 1px 3px rgba(0,0,0,0.5);
-    
+    color: #f4e8c1; 
+    text-shadow: 3px 3px 8px rgba(0,0,0,0.8);
 }
 
 .title-text h1{
     justify-content: center;
-    color: white;
+    color: #d4af37;
     text-align: center;
     font-size: 80px;
     padding-bottom: 200px;
+    font-family: "Cinzel", serif;
+    text-shadow: 4px 4px 12px rgba(0,0,0,0.9);
 }
 
 
@@ -87,32 +96,39 @@ body{
     justify-content: center;
     gap: 20px;
     margin: 20px;
-    background-color: rgba(0, 0, 0, 0.512);
-    border-style: solid;
-    border-width: 15px;
-    border-color: rgb(255, 217, 0);
-    border-radius: 30px 150px 45px;
+    background: linear-gradient(135deg, rgba(45, 74, 30, 0.85), rgba(29, 58, 20, 0.85));
+    border: 5px solid #d4af37;
+    border-radius: 30px;
+    padding: 20px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.6);
 }
 
 .product-card {
     position: relative;
-    width: 220px;
-    padding:85px;
-    border-radius: 10px;
+    width: 240px;
+    height: 340px;
+    padding: 15px;
+    background: linear-gradient(135deg, #3d5a2b, #2d4a1e);
+    border: 3px solid #d4af37;
+    border-radius: 15px;
     overflow: hidden;
-    transition: transform 0.3s ease;
+    transition: all 0.3s ease;
     text-align: center;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
 }
 
 .product-card:hover{
-    transform: scale(1.05);
+    transform: translateY(-5px);
+    box-shadow: 0 8px 30px rgba(212, 175, 55, 0.6);
 }
 
 /* Image */
 .product-card img {
     width: 100%;
-    height: 50%;
-    border-radius: 5px;
+    height: 140px;
+    object-fit: contain;
+    border-radius: 8px;
+    margin-bottom: 10px;
 }
 
 /* Basic Info */
@@ -120,39 +136,39 @@ body{
     margin-top: 10px; 
 }
 .product-info h2{
-    color: white;
+    color: #d4af37;
+    font-family: "Cinzel", serif;
+    font-size: 24px;
+    margin: 10px 0;
 }
 .product-info p{
-    font-size: 50px;
-    color: white;
+    font-size: 28px;
+    color: #f4e8c1;
+    font-weight: bold;
 }
 .product-info img{
      width: 30px;
-     height: 50px;
-     vertical-align: right;
-     
+     height: 30px;
+     vertical-align: middle;
+     object-fit: contain;
 }
 
 .product-details {
-    position:absolute;
+    position: absolute;
     inset: 0;
     display: flex;
-    background-color: rgba(250, 202, 68, 0.85);
-    color: white;
+    background: linear-gradient(135deg, rgba(212, 175, 55, 0.95), rgba(180, 140, 40, 0.95));
+    color: #2d4a1e;
     flex-direction: column;
     justify-content: center;
-    align-items: flex-start;
-
-    padding: 10px;
-    text-align: left;
-
+    align-items: center;
+    padding: 20px;
+    text-align: center;
     opacity: 0;
     transform: translateY(10px);
     transition: opacity 0.3s ease, transform 0.3s ease;
-
     z-index: 10;
-
-    font-size: 30px;
+    border-radius: 15px;
 }
 
 .product-card:hover .product-details {
@@ -160,18 +176,29 @@ body{
     transform: translateY(0);
 }
 
+.product-details p {
+    font-size: 16px;
+    margin: 8px 0;
+    font-weight: 600;
+}
+
 .product-details button {
-    margin-top: 10px;
-    padding: 8px 14px;
-    border: none;
-    background: green;
-    color: white;
-    border-radius: 5px;
+    margin-top: 15px;
+    padding: 12px 20px;
+    border: 2px solid #2d4a1e;
+    background: linear-gradient(135deg, #3d5a2b, #2d4a1e);
+    color: #d4af37;
+    border-radius: 8px;
     cursor: pointer;
+    font-weight: bold;
+    font-size: 16px;
+    transition: all 0.3s ease;
 }
 
 .product-details button:hover{
-    background: black;
+    background: linear-gradient(135deg, #2d4a1e, #1a2e12);
+    box-shadow: 0 0 20px rgba(212, 175, 55, 0.8);
+    transform: scale(1.05);
 }
 
 
@@ -179,9 +206,10 @@ body{
     display: flex;
     flex-wrap: wrap;
     justify-content: center;
-    color: rgb(149, 188, 65);
-    font-size: 30px;
-    
+    color: #d4af37;
+    font-size: 40px;
+    font-family: "Cinzel", serif;
+    text-shadow: 2px 2px 6px rgba(0, 0, 0, 0.8);
 }
 
 
@@ -189,7 +217,7 @@ body{
     display: flex;
     justify-content: space-between;
     align-items: flex-start;
-    height: 100%;
+    min-height: 100%;
     padding: 40px;
 }
 #cart-items{
@@ -205,20 +233,25 @@ body{
     display: flex;
     align-items: center;
     gap: 15px;
-    border-radius: 10px;
-    padding: 10px 15px;
-    width: 50%;
-    box-shadow: 0 2px 6px rgba(0,0,0,0.15);
-    transition: transform 0.2s ease;
+    border-radius: 15px;
+    padding: 15px;
+    width: 80%;
+    height: 100px;
+    background: linear-gradient(135deg, #3d5a2b, #2d4a1e);
+    border: 3px solid #d4af37;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+    transition: all 0.3s ease;
 }
 
 #cart-items .product-card:hover {
-    transform: scale(1.03);
+    transform: translateY(-3px);
+    box-shadow: 0 6px 20px rgba(212, 175, 55, 0.5);
 }
 
 #cart-items .product-card img {
-    width: 40px;
-    height: auto;
+    width: 70px;
+    height: 70px;
+    object-fit: contain;
     border-radius: 8px;
 }
 
@@ -232,34 +265,39 @@ body{
 #cart-items .product-info h3 {
     margin: 0;
     font-size: 20px;
-    color: #fafffa;
+    color: #d4af37;
+    font-family: "Cinzel", serif;
 }
 
 #cart-items .product-info p{
     margin: 3px 0;
-    font-size: 35px;
-    color: #bbff77;
+    font-size: 18px;
+    color: #f4e8c1;
 }
 
 .rupee-icon {
-    height: 10px;
+    height: 20px;
     width: auto;
     vertical-align: middle;
+    object-fit: contain;
 }
 
 #cart-items button {
     margin-left: auto;
-    background: red;
-    color: white;
-    border: none;
-    padding: 6px 12px;
-    border-radius: 6px 15px 10px;
+    background: linear-gradient(135deg, #8b0000, #600000);
+    color: #f4e8c1;
+    border: 2px solid #d4af37;
+    padding: 8px 16px;
+    border-radius: 8px;
     cursor: pointer;
-    font-size: 0.9rem;
-    transition: background 0.2s ease;
+    font-size: 14px;
+    font-weight: bold;
+    transition: all 0.3s ease;
 }
 #cart-items button:hover {
-    background: rgb(114, 2, 2);
+    background: linear-gradient(135deg, #600000, #400000);
+    box-shadow: 0 0 15px rgba(139, 0, 0, 0.8);
+    transform: scale(1.05);
 }
 
 
@@ -275,13 +313,78 @@ body{
     max-width: 100%;
     height: auto;
     border-radius: 20px;
-    box-shadow: 0 4px 10px rgba(0,0,0,0.25)
+    border: 3px solid #d4af37;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.5);
 }
 
 #cart-total{
-    font-size: 100%;
-    margin-top: 10px;
+    font-size: 32px;
+    margin-top: 20px;
+    margin-bottom: 20px;
+    color: #d4af37;
+    font-family: "Cinzel", serif;
+    text-shadow: 2px 2px 6px rgba(0, 0, 0, 0.8);
+}
+
+.cart-art button {
+    padding: 15px 30px;
+    background: linear-gradient(135deg, #3d5a2b, #2d4a1e);
+    color: #d4af37;
+    border: 3px solid #d4af37;
+    border-radius: 12px;
+    cursor: pointer;
+    font-size: 20px;
+    font-weight: bold;
+    font-family: "Cinzel", serif;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+}
+
+.cart-art button:hover {
+    background: linear-gradient(135deg, #2d4a1e, #1a2e12);
+    box-shadow: 0 0 25px rgba(212, 175, 55, 0.8);
+    transform: translateY(-2px);
+}
+
+/* Toast Notifications */
+.toast-notification {
+    position: fixed;
+    bottom: -100px;
+    left: 50%;
+    transform: translateX(-50%);
+    padding: 20px 40px;
+    background: linear-gradient(135deg, #d4af37, #b8941f);
+    color: #2d4a1e;
+    border: 3px solid #2d4a1e;
+    border-radius: 15px;
+    font-size: 20px;
+    font-weight: bold;
+    font-family: "Cinzel", serif;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.6);
+    z-index: 1000;
+    transition: bottom 0.3s ease;
+    text-align: center;
+}
+
+.toast-notification.show {
+    bottom: 30px;
+}
+
+.toast-notification.toast-success {
+    background: linear-gradient(135deg, #3d5a2b, #2d4a1e);
+    color: #d4af37;
+    border: 3px solid #d4af37;
+}
+
+.toast-notification.toast-error {
+    background: linear-gradient(135deg, #8b0000, #600000);
+    color: #f4e8c1;
+    border: 3px solid #d4af37;
+}
+
+.toast-notification.toast-purchase {
+    background: linear-gradient(135deg, #d4af37, #b8941f);
+    color: #2d4a1e;
+    border: 3px solid #2d4a1e;
     font-size: 24px;
-    color: rgb(210, 92, 92);
-    
 }
